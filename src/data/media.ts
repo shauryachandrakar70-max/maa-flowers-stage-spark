@@ -9,6 +9,11 @@ import religiousFlowerPanelSfx from '@/assets/portfolio/religious-flower-panel-s
 import religiousFestivalEntrance from '@/assets/portfolio/religious-festival-entrance.png.asset.json';
 import stageFoamVideo from '@/assets/portfolio/stage-foam-effects.mp4.asset.json';
 import stageFoamPoster from '@/assets/portfolio/stage-foam-effects-poster.jpg.asset.json';
+import weddingStageGoldWhite from '@/assets/portfolio/wedding-stage-gold-white.jpg.asset.json';
+import ganeshPandalFloralThrone from '@/assets/portfolio/ganesh-pandal-floral-throne.png.asset.json';
+import ganeshPandalIlluminated from '@/assets/portfolio/ganesh-pandal-illuminated.png.asset.json';
+import diwaliFloralArchWelcome from '@/assets/portfolio/diwali-floral-arch-welcome.jpg.asset.json';
+import birthdayBalloonArch from '@/assets/portfolio/birthday-balloon-arch.jpg.asset.json';
 import weddingStageRevealVideo from '@/assets/portfolio/wedding-stage-reveal.mp4.asset.json';
 
 export type PortfolioCategory =

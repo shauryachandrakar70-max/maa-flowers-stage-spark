@@ -27,9 +27,9 @@ function renderWork() {
 }
 
 describe('premium project portfolio', () => {
-  it('includes all nine unique original uploads without stock photography', () => {
-    expect(portfolioPhotos).toHaveLength(9);
-    expect(new Set(portfolioPhotos.map((photo) => photo.src)).size).toBe(9);
+  it('includes all fourteen unique original uploads without stock photography', () => {
+    expect(portfolioPhotos).toHaveLength(14);
+    expect(new Set(portfolioPhotos.map((photo) => photo.src)).size).toBe(14);
     for (const photo of portfolioPhotos) {
       expect(photo.src).toMatch(/^\/__l5e\/assets-v1\//);
       expect(photo.alt.en.length).toBeGreaterThan(0);
@@ -49,9 +49,9 @@ describe('premium project portfolio', () => {
       for (const category of photo.categories) counts[category] += 1;
     }
     expect(counts).toEqual({
-      weddings: 4,
-      religious: 2,
-      birthdays: 2,
+      weddings: 5,
+      religious: 5,
+      birthdays: 3,
       corporate: 0,
       stageSfx: 1,
     });
@@ -60,13 +60,13 @@ describe('premium project portfolio', () => {
     ).toEqual(['celebration-entrance-balloons']);
   });
 
-  it('shows all nine photographs and filters Birthdays to the two real birthday projects', () => {
+  it('shows all fourteen photographs and filters Birthdays to the three real birthday projects', () => {
     renderWork();
-    expect(screen.getAllByRole('button', { name: /^View photograph:/ })).toHaveLength(9);
+    expect(screen.getAllByRole('button', { name: /^View photograph:/ })).toHaveLength(14);
 
     fireEvent.click(screen.getByRole('button', { name: 'Birthdays & Parties' }));
     const birthdayPhotos = screen.getAllByRole('button', { name: /^View photograph:/ });
-    expect(birthdayPhotos).toHaveLength(2);
+    expect(birthdayPhotos).toHaveLength(3);
     expect(birthdayPhotos[0]).toHaveAccessibleName(/First birthday stage/);
     expect(birthdayPhotos[1]).toHaveAccessibleName(/First birthday decoration/);
   });
