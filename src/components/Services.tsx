@@ -174,7 +174,7 @@ function CategoryCard({
   return (
     <button
       onClick={onOpen}
-      className={`group relative overflow-hidden rounded-3xl text-left shadow-lg transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl focus:outline-none focus-visible:ring-4 focus-visible:ring-antiquegold/50 ${
+      className={`group relative w-full overflow-hidden rounded-3xl text-left shadow-lg transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl focus:outline-none focus-visible:ring-4 focus-visible:ring-antiquegold/50 ${
         featured ? 'ring-2 ring-antiquegold/60' : 'ring-1 ring-antiquegold/25'
       }`}
     >
@@ -197,10 +197,10 @@ function CategoryCard({
           className="pointer-events-none absolute inset-3 rounded-3xl border border-antiquegold/0 transition-all duration-500 group-hover:border-antiquegold/60"
         />
         <div className="absolute inset-x-0 bottom-0 p-6">
-          <h3 className="font-display text-2xl font-bold text-white md:text-3xl">
+          <h3 className="flex min-h-[2lh] items-end text-balance font-display text-2xl leading-tight font-bold text-ivory lg:text-3xl">
             {pick(category.title, lang)}
           </h3>
-          <p className="font-body mt-1.5 text-white/85">{pick(category.desc, lang)}</p>
+          <p className="font-body mt-2 min-h-[3lh] text-base leading-snug text-ivory/85 sm:min-h-[2lh]">{pick(category.desc, lang)}</p>
           <span className="mt-4 inline-flex items-center gap-2 font-body text-sm font-bold uppercase tracking-[0.2em] text-antiquegold">
             {t.services.explore}
             <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1.5" />
