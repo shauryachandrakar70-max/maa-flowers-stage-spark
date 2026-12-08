@@ -16,7 +16,6 @@ export type PortfolioCategory =
   | 'religious'
   | 'birthdays'
   | 'corporate'
-  | 'rooms'
   | 'stageSfx';
 
 export interface PortfolioPhoto {

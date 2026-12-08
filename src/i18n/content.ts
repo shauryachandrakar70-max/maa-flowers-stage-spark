@@ -40,7 +40,6 @@ export interface Strings {
       religious: string;
       birthdays: string;
       corporate: string;
-      rooms: string;
       stageSfx: string;
     };
   };
@@ -94,7 +93,7 @@ export const strings: Record<Lang, Strings> = {
     services: {
       eyebrow: 'What We Do',
       heading: 'Our Service Categories',
-      sub: 'Six signature categories — open any category to see every service we offer under it.',
+      sub: 'Five signature categories — open any category to see every service we offer under it.',
       explore: 'View Details',
       getQuote: 'Get a Custom Quote',
       close: 'Close',
@@ -122,7 +121,6 @@ export const strings: Record<Lang, Strings> = {
         religious: 'Religious & Festivals',
         birthdays: 'Birthdays & Parties',
         corporate: 'Corporate Events',
-        rooms: 'Room Decorations',
         stageSfx: 'Stage SFX',
       },
     },
@@ -179,7 +177,7 @@ export const strings: Record<Lang, Strings> = {
     services: {
       eyebrow: 'हमारी सेवाएँ',
       heading: 'सेवाओं की श्रेणियाँ',
-      sub: 'छह प्रमुख सेवा श्रेणियाँ — किसी भी श्रेणी पर क्लिक करें और उसकी सभी सेवाएँ देखें।',
+      sub: 'पाँच प्रमुख सेवा श्रेणियाँ — किसी भी श्रेणी पर क्लिक करें और उसकी सभी सेवाएँ देखें।',
       explore: 'सभी सेवाएँ देखें',
       getQuote: 'कस्टम कोटेशन पाएं',
       close: 'बंद करें',
@@ -207,7 +205,6 @@ export const strings: Record<Lang, Strings> = {
         religious: 'धार्मिक एवं त्योहारों की सजावट',
         birthdays: 'जन्मदिन एवं पार्टियाँ',
         corporate: 'कॉर्पोरेट इवेंट्स',
-        rooms: 'कमरे की सजावट',
         stageSfx: 'स्टेज SFX',
       },
     },

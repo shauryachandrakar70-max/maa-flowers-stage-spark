@@ -16,7 +16,6 @@ const filters = [
   'religious',
   'birthdays',
   'corporate',
-  'rooms',
   'stageSfx',
 ] as const;
 type PortfolioFilter = (typeof filters)[number];

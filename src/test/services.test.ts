@@ -3,13 +3,12 @@ import { categories } from "@/data/services";
 import { strings } from "@/i18n/content";
 
 describe("service catalogue", () => {
-  it("shows exactly the six requested categories in priority order", () => {
+  it("shows exactly the five requested categories in priority order", () => {
     expect(categories.map((category) => category.id)).toEqual([
       "wedding",
       "religious",
       "birthday",
       "corporate",
-      "room",
       "stage-sfx",
     ]);
     expect(categories[0]?.featured).toBe(true);
@@ -36,7 +35,7 @@ describe("service catalogue", () => {
   it("replaces the unoffered gifting category with stage special effects", () => {
     expect(categories.some((category) => category.id === "floral-gifting")).toBe(false);
     const sfx = categories.find((category) => category.id === "stage-sfx");
-    expect(sfx?.index).toBe("06");
+    expect(sfx?.index).toBe("05");
     expect(sfx?.groups.flatMap((group) => group.items.map((item) => item.en))).toEqual([
       "Stage Fireworks",
     ]);

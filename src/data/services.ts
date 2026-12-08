@@ -1,5 +1,4 @@
 import type { Lang } from '@/i18n/content';
-import roomCardPhoto from '@/assets/white-floral-marble-stage.jpg.asset.json';
 import stageFireworks from '@/assets/stage-fireworks.jpg.asset.json';
 
 export interface BilingualText {
@@ -145,33 +144,8 @@ export const categories: ServiceCategory[] = [
     ],
   },
   {
-    id: 'room',
-    index: '05',
-    image: roomCardPhoto.url,
-    title: b('Room Decorations', 'कमरे की सजावट'),
-    desc: b(
-      '\u00a0Room styling with flowers, petals, candles and ceiling décor.',
-      'फूलों, पंखुड़ियों, मोमबत्तियों और छत की सजावट से कमरे की सुंदर सज्जा।'
-    ),
-    groups: [
-      {
-        items: [
-          b('\n', 'रोमांटिक बेडरूम की सजावट'),
-          b('\n', 'हनीमून रूम की सजावट'),
-          b('\n', 'वर्षगांठ रूम की सजावट'),
-          b('Birthday Room Decoration', 'जन्मदिन रूम की सजावट'),
-          b('Hotel Room Decoration', 'होटल रूम की सजावट'),
-          b('Rose Petal Decoration', 'गुलाब की पंखुड़ियों की सजावट'),
-          b('Flower Ceiling Decoration', 'छत की फूल सजावट'),
-          b('Bed Decoration', 'बेड की सजावट'),
-          b('Candle and Flower Arrangements', 'मोमबत्ती और फूलों की सजावट'),
-        ],
-      },
-    ],
-  },
-  {
     id: 'stage-sfx',
-    index: '06',
+    index: '05',
     image: stageFireworks.url,
     title: b('Stage SFX', 'स्टेज एसएफएक्स'),
     desc: b(

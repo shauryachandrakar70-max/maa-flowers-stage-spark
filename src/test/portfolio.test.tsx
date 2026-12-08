@@ -43,7 +43,6 @@ describe('premium project portfolio', () => {
       religious: 0,
       birthdays: 0,
       corporate: 0,
-      rooms: 0,
       stageSfx: 0,
     };
     for (const photo of portfolioPhotos) {
@@ -54,7 +53,6 @@ describe('premium project portfolio', () => {
       religious: 2,
       birthdays: 2,
       corporate: 0,
-      rooms: 0,
       stageSfx: 1,
     });
     expect(
