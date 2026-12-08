@@ -1,4 +1,5 @@
 import type { Lang } from '@/i18n/content';
+import roomCardPhoto from '@/assets/white-floral-marble-stage.jpg.asset.json';
 import stageFireworks from '@/assets/stage-fireworks.jpg.asset.json';
 
 export interface BilingualText {
@@ -146,8 +147,7 @@ export const categories: ServiceCategory[] = [
   {
     id: 'room',
     index: '05',
-    image:
-      'https://images.pexels.com/photos/33852487/pexels-photo-33852487.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+    image: roomCardPhoto.url,
     title: b('Room Decorations', 'कमरे की सजावट'),
     desc: b(
       '\u00a0Room styling with flowers, petals, candles and ceiling décor.',
