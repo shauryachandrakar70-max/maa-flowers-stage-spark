@@ -112,10 +112,10 @@ export function ToranDivider({ className = '' }: { className?: string }) {
 export function ArchFrame({ children }: { children: ReactNode }) {
   const { ref, inView } = useInView<HTMLDivElement>();
   return (
-    <div ref={ref} className="relative mx-auto w-full max-w-3xl">
+    <div ref={ref} className="relative mx-auto w-full max-w-5xl">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -inset-4 z-0 rounded-t-[999px] rounded-b-3xl border border-antiquegold/70 md:-inset-6"
+        className="pointer-events-none absolute -inset-x-2 -inset-y-4 z-0 rounded-t-[48%] rounded-b-[2rem] border border-antiquegold/30 sm:-inset-x-5 md:-inset-7"
         style={{
           clipPath: 'polygon(0 0, 100% 0, 100% 100%, 0 100%)',
           opacity: inView ? 1 : 0,

@@ -90,7 +90,7 @@ interface PetalSpec {
 const PETAL_COLORS = ['#C77B3A', '#B3541E', '#8E1F2F', '#F3E5AB'];
 
 function buildPetals(): PetalSpec[] {
-  return Array.from({ length: 14 }, (_, i) => ({
+  return Array.from({ length: 8 }, (_, i) => ({
     left: (i * 7.3 + (i % 5) * 4.2) % 96,
     size: 12 + ((i * 5) % 12),
     delay: -((i * 6.7) % 26),
@@ -98,7 +98,7 @@ function buildPetals(): PetalSpec[] {
     drift: 30 + ((i * 17) % 60),
     color: PETAL_COLORS[i % PETAL_COLORS.length] ?? "#B69A68",
     blur: i % 4 === 0 ? 1.6 : 0,
-    opacity: 0.45 + ((i % 3) * 0.15),
+    opacity: 0.22 + ((i % 3) * 0.08),
   }));
 }
 

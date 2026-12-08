@@ -14,8 +14,17 @@ const VEED_BASE = 'https://www.veed.io/view/embed?v=';
 export const veedEmbed = (id: string) => `${VEED_BASE}${id}`;
 
 // Placeholder video URLs — swap these for the business's real video links.
-export const videos: { id: string; caption: string }[] = [
-  { id: 'b259e76c-6ba2-4b4a-8a3a-PLACEHOLDER1', caption: 'Wedding stage reveal' },
-  { id: 'd1c4f2e8-91b7-4c2a-9d5e-PLACEHOLDER2', caption: 'Floral entry gate' },
-  { id: 'e7a3b5c9-28d4-4f61-b8c2-PLACEHOLDER3', caption: 'Reception lighting & SFX' },
+export const videos: { id: string; caption: { en: string; hi: string } }[] = [
+  {
+    id: 'b259e76c-6ba2-4b4a-8a3a-PLACEHOLDER1',
+    caption: { en: 'Wedding stage reveal', hi: 'वेडिंग स्टेज की प्रस्तुति' },
+  },
+  {
+    id: 'd1c4f2e8-91b7-4c2a-9d5e-PLACEHOLDER2',
+    caption: { en: 'Floral entry gate', hi: 'फूलों का प्रवेश द्वार' },
+  },
+  {
+    id: 'e7a3b5c9-28d4-4f61-b8c2-PLACEHOLDER3',
+    caption: { en: 'Reception lighting & SFX', hi: 'रिसेप्शन लाइटिंग और SFX' },
+  },
 ];

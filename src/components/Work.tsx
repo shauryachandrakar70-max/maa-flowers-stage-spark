@@ -1,12 +1,13 @@
 import { useState } from 'react';
 import { Play } from 'lucide-react';
 import { photos, videos, veedEmbed } from '@/data/media';
+import { pick } from '@/data/services';
 import { useLang } from '@/i18n/LanguageContext';
 import { Reveal, ToranDivider } from '@/components/Decor';
 import { LotusMandala } from '@/components/Animations';
 
 export function Work() {
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const [tab, setTab] = useState<'photos' | 'videos'>('photos');
 
   return (
@@ -51,7 +52,7 @@ export function Work() {
                 <div className="image-reveal group overflow-hidden rounded-xl ring-1 ring-antiquegold/25">
                   <img
                     src={src}
-                    alt={`Decoration ${i + 1}`}
+                    alt={lang === 'hi' ? `सजावट ${i + 1}` : `Decoration ${i + 1}`}
                     loading="lazy"
                     className="h-72 w-full object-cover transition-transform duration-700 group-hover:scale-110"
                   />
@@ -67,7 +68,7 @@ export function Work() {
                   <div className="relative aspect-video bg-charcoal">
                     <iframe
                       src={veedEmbed(v.id)}
-                      title={v.caption}
+                      title={pick(v.caption, lang)}
                       loading="lazy"
                       allow="autoplay; fullscreen; picture-in-picture"
                       allowFullScreen
@@ -75,7 +76,7 @@ export function Work() {
                     />
                   </div>
                   <p className="flex items-center gap-2 bg-charcoal/60 px-4 py-3 font-body text-ivory/80">
-                    <Play className="h-4 w-4 text-antiquegold" /> {v.caption} · {t.work.playHint}
+                    <Play className="h-4 w-4 text-antiquegold" /> {pick(v.caption, lang)} · {t.work.playHint}
                   </p>
                 </div>
               </Reveal>

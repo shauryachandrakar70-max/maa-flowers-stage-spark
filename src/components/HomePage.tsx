@@ -9,8 +9,8 @@ import { Services } from '@/components/Services';
 import { Work } from '@/components/Work';
 
 function LanguageToggle({ compact = false }: { compact?: boolean }) {
-  const { lang, setLang } = useLang();
-  const label = lang === 'en' ? 'हिन्दी में बदलें' : 'Switch to English';
+  const { lang, t, setLang } = useLang();
+  const label = lang === 'en' ? t.languageSwitch.toHindi : t.languageSwitch.toEnglish;
   return (
     <button
       onClick={() => setLang(lang === 'en' ? 'hi' : 'en')}
@@ -54,7 +54,14 @@ function MobileMenu({
       document.body.style.position = previous.position;
       document.body.style.top = previous.top;
       document.body.style.width = previous.width;
+
+      // CSS smooth scrolling must not animate this restoration from the body's
+      // temporary fixed position; otherwise closing the menu visibly jumps.
+      const root = document.documentElement;
+      const previousScrollBehavior = root.style.scrollBehavior;
+      root.style.scrollBehavior = 'auto';
       window.scrollTo(0, scrollY);
+      root.style.scrollBehavior = previousScrollBehavior;
     };
   }, [open]);
 
@@ -160,7 +167,7 @@ function Nav() {
   ];
 
   const linkCls = scrolled ? 'text-charcoal/80 hover:text-burgundy' : 'text-white/90 hover:text-antiquegold';
-  const brandCls = scrolled ? 'text-forest' : 'text-white max-md:text-forest';
+  const brandCls = scrolled ? 'text-forest' : 'text-ivory';
 
   return (
     <header
@@ -227,24 +234,25 @@ function Nav() {
 function Hero() {
   const { t } = useLang();
   return (
-    <section id="home" className="hero-backdrop relative flex min-h-screen items-center">
-      <div className="absolute inset-0 bg-gradient-to-b from-charcoal/80 via-charcoal/50 to-charcoal/80" />
-      <div className="relative mx-auto w-full max-w-6xl px-5 py-32">
+    <section
+      id="home"
+      className="hero-backdrop relative isolate flex min-h-[100svh] items-center overflow-hidden"
+    >
+      <div className="absolute inset-0 -z-10 bg-gradient-to-b from-charcoal/85 via-charcoal/55 to-charcoal/90" />
+      <div className="relative mx-auto flex min-h-[100svh] w-full max-w-6xl items-center justify-center px-5 py-28">
         <ArchFrame>
-          <div className="relative overflow-hidden rounded-t-[999px] rounded-b-3xl bg-charcoal/60 px-6 py-16 text-center shadow-2xl backdrop-blur-[2px] sm:px-10 md:px-16 md:py-20">
+          <div className="relative flex min-h-[34rem] items-center justify-center px-3 py-16 text-center sm:px-10 md:min-h-[40rem] md:px-16 md:py-20">
             <FloatingPetals />
-            <div className="relative mx-auto flex max-w-2xl flex-col items-center">
-              <h1 className="animate-fade-up font-display text-4xl font-extrabold leading-tight text-ivory sm:text-5xl md:text-6xl">
-                MAA Flowers and Stage SFX
+            <div className="relative z-10 mx-auto flex max-w-4xl flex-col items-center">
+              <h1 className="hero-title animate-fade-up font-display text-[clamp(3.4rem,9vw,7.5rem)] font-extrabold leading-[0.92] tracking-[-0.035em] text-ivory">
+                <span className="block text-antiquegold">MAA Flowers</span>
+                <span className="mt-3 block text-[0.53em] tracking-[-0.02em]">and Stage SFX</span>
               </h1>
-              <p className="animate-fade-up delay-150 mt-3 flex items-center justify-center gap-2 font-body text-base font-semibold uppercase tracking-[0.3em] text-antiquegold md:text-lg">
+              <p className="animate-fade-up delay-150 mt-6 font-body text-sm font-semibold uppercase tracking-[0.3em] text-antiquegold md:text-lg">
                 {t.hero.location}
               </p>
-              <p className="animate-fade-up delay-300 mx-auto mt-8 max-w-2xl font-display text-2xl italic leading-snug text-ivory md:text-3xl">
-                “{t.hero.tagline}”
-              </p>
-              <p className="animate-fade-up delay-450 mx-auto mt-5 max-w-2xl font-body text-lg leading-relaxed text-ivory/85 md:text-xl">
-                {t.hero.subtitle}
+              <p className="animate-fade-up delay-300 mx-auto mt-7 max-w-2xl font-display text-2xl italic leading-snug text-ivory md:text-3xl">
+                {t.hero.tagline}
               </p>
               <div className="animate-fade-up delay-450 mt-10 flex flex-col items-center gap-4">
                 <CallButtons variant="dark" />
@@ -371,7 +379,7 @@ function Footer() {
               className="inline-flex items-center gap-2 rounded-full border border-antiquegold/50 px-4 py-2 text-sm font-semibold text-ivory/85 transition-all hover:-translate-y-0.5 hover:text-antiquegold"
             >
               <Languages className="h-4 w-4 text-antiquegold" />
-              {lang === 'en' ? 'हिन्दी में बदलें' : 'Switch to English'}
+              {lang === 'en' ? t.languageSwitch.toHindi : t.languageSwitch.toEnglish}
             </button>
           </div>
         </div>

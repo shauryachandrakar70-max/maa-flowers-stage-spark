@@ -44,9 +44,6 @@ export const categories: ServiceCategory[] = [
           b('Wedding Aisle Decoration', 'शादी के गलियारे की सजावट'),
           b('Wedding Entrance Decoration', 'शादी के प्रवेश द्वार की सजावट'),
           b('Wedding Car Decoration', 'शादी की कार की सजावट'),
-          b('Floral Car Decoration', 'फूलों से कार की सजावट'),
-          b('Vehicle Decoration for Wedding Celebrations', 'शादी समारोहों में वाहनों की सजावट'),
-          b('Traditional Wedding Vehicle Decoration', 'पारंपरिक शादी के वाहन की सजावट'),
           b('Wedding Varmala Stage', 'वरमाला स्टेज की सजावट'),
           b('Reception Stage Decoration', 'रिसेप्शन स्टेज की सजावट'),
           b('Haldi and Mehendi Decoration', 'हल्दी और मेहंदी की सजावट'),
@@ -172,16 +169,29 @@ export const categories: ServiceCategory[] = [
     ],
   },
   {
-    id: 'stage-sfx',
+    id: 'floral-gifting',
     index: '06',
     image:
-      'https://images.pexels.com/photos/16120233/pexels-photo-16120233.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
-    title: b('Stage SFX Services', 'स्टेज SFX सेवाएँ'),
+      'https://images.pexels.com/photos/931177/pexels-photo-931177.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+    title: b('Floral Arrangements & Gifting', 'फूलों की सजावट एवं उपहार'),
     desc: b(
-      'Special stage effects and event presentation services to add an exciting visual experience to celebrations.',
-      'समारोहों में रोमांचक दृश्य अनुभव जोड़ने के लिए विशेष स्टेज इफेक्ट और कार्यक्रम प्रस्तुति की सेवाएँ।'
+      'Fresh bouquets, elegant floral arrangements and thoughtful custom gifts.',
+      'ताज़े फूलों के गुलदस्ते, सुंदर पुष्प सज्जा और खास कस्टम उपहार।'
     ),
-    groups: [],
+    groups: [
+      {
+        items: [
+          b('Fresh Flower Bouquets', 'ताज़े फूलों के गुलदस्ते'),
+          b('Premium Flower Bouquets', 'प्रीमियम फूलों के गुलदस्ते'),
+          b('Rose Bouquets', 'गुलाब के गुलदस्ते'),
+          b('Flower Baskets', 'फूलों की टोकरियाँ'),
+          b('Flower Boxes', 'फूलों के बॉक्स'),
+          b('Table Floral Arrangements', 'मेज़ की पुष्प सज्जा'),
+          b('Car Flower Decoration', 'कार की फूल सजावट'),
+          b('Custom Floral Gifts', 'कस्टम पुष्प उपहार'),
+        ],
+      },
+    ],
   },
 ];
 

@@ -2,12 +2,12 @@ export type Lang = 'en' | 'hi';
 
 export interface Strings {
   nav: { home: string; services: string; work: string; contact: string };
+  languageSwitch: { toHindi: string; toEnglish: string };
   buttons: { callUs: string; callNow: string; whatsapp: string; whatsappUs: string };
   hero: {
     name: string;
     location: string;
     tagline: string;
-    subtitle: string;
   };
   services: {
     eyebrow: string;
@@ -46,6 +46,7 @@ export interface Strings {
 export const strings: Record<Lang, Strings> = {
   en: {
     nav: { home: 'Home', services: 'Services', work: 'Our Work', contact: 'Contact' },
+    languageSwitch: { toHindi: 'हिन्दी में बदलें', toEnglish: 'Switch to English' },
     buttons: {
       callUs: 'Call Us',
       callNow: 'Call Now',
@@ -55,9 +56,7 @@ export const strings: Record<Lang, Strings> = {
     hero: {
       name: 'MAA Flowers and Stage SFX',
       location: 'Dhamtari, Chhattisgarh',
-      tagline: 'We Decorate Your Moments. You Make Them Memories.',
-      subtitle:
-        'From beautiful weddings and vibrant festivals to birthdays and special celebrations, we make every occasion more memorable with thoughtful decoration.',
+      tagline: 'We decorate your moments. We make them memories.',
     },
     services: {
       eyebrow: 'What We Do',
@@ -97,6 +96,7 @@ export const strings: Record<Lang, Strings> = {
   },
   hi: {
     nav: { home: 'होम', services: 'सेवाएँ', work: 'हमारा काम', contact: 'संपर्क करें' },
+    languageSwitch: { toHindi: 'हिन्दी में बदलें', toEnglish: 'Switch to English' },
     buttons: {
       callUs: 'कॉल करें',
       callNow: 'अभी कॉल करें',
@@ -106,9 +106,7 @@ export const strings: Record<Lang, Strings> = {
     hero: {
       name: 'MAA Flowers and Stage SFX',
       location: 'धमतरी, छत्तीसगढ़',
-      tagline: 'हम आपके खास पलों को खूबसूरत यादों में बदलते हैं।',
-      subtitle:
-        'शादी, त्योहार, जन्मदिन और हर खास अवसर के लिए खूबसूरत एवं यादगार सजावट।',
+      tagline: 'हम आपके पलों को सजाते हैं। हम उन्हें यादों में बदलते हैं।',
     },
     services: {
       eyebrow: 'हमारी सेवाएँ',

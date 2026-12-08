@@ -187,6 +187,13 @@ html[lang='hi'] .font-display, html[lang='hi'] .font-body { font-family: 'Noto S
   background-position: center;
 }
 
+.hero-title {
+  text-wrap: balance;
+  text-shadow:
+    0 2px 3px rgba(20, 24, 20, 0.65),
+    0 10px 32px rgba(20, 24, 20, 0.55);
+}
+
 .pattern-overlay {
   background-image: radial-gradient(circle at 1px 1px, rgba(182, 154, 104, 0.22) 1px, transparent 0);
   background-size: 24px 24px;

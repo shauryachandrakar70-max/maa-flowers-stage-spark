@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import { ArrowRight, Phone, X } from 'lucide-react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { ArrowRight, Languages, Phone, X } from 'lucide-react';
 import { categories, pick, type ServiceCategory } from '@/data/services';
 import { site } from '@/config/site';
 import { useLang } from '@/i18n/LanguageContext';
@@ -30,20 +30,33 @@ function ServiceRow({
 }
 
 function CategoryModal({ category, onClose }: { category: ServiceCategory; onClose: () => void }) {
-  const { lang, t } = useLang();
+  const { lang, t, setLang } = useLang();
+  const [visible, setVisible] = useState(false);
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const returnFocus = useRef<HTMLElement | null>(document.activeElement as HTMLElement | null);
+
+  const close = useCallback(() => {
+    setVisible(false);
+    if (closeTimer.current) clearTimeout(closeTimer.current);
+    closeTimer.current = setTimeout(onClose, 240);
+  }, [onClose]);
 
   useEffect(() => {
     const prev = document.body.style.overflow;
+    const frame = requestAnimationFrame(() => setVisible(true));
     document.body.style.overflow = 'hidden';
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape') close();
     };
     window.addEventListener('keydown', onKey);
     return () => {
+      cancelAnimationFrame(frame);
+      if (closeTimer.current) clearTimeout(closeTimer.current);
       document.body.style.overflow = prev;
       window.removeEventListener('keydown', onKey);
+      returnFocus.current?.focus();
     };
-  }, [onClose]);
+  }, [close]);
 
   return (
     <div
@@ -53,10 +66,16 @@ function CategoryModal({ category, onClose }: { category: ServiceCategory; onClo
       aria-label={pick(category.title, lang)}
     >
       <div
-        className="animate-fade-up absolute inset-0 bg-charcoal/70 backdrop-blur-sm"
-        onClick={onClose}
+        className={`absolute inset-0 bg-charcoal/70 backdrop-blur-sm transition-opacity duration-300 ${
+          visible ? 'opacity-100' : 'opacity-0'
+        }`}
+        onClick={close}
       />
-      <div className="animate-fade-up relative flex max-h-[92vh] w-full max-w-3xl flex-col overflow-hidden rounded-3xl border border-antiquegold/50 bg-ivory shadow-2xl">
+      <div
+        className={`relative flex max-h-[92vh] w-full max-w-3xl flex-col overflow-hidden rounded-3xl border border-antiquegold/50 bg-ivory shadow-2xl transition-all duration-300 ease-out ${
+          visible ? 'translate-y-0 scale-100 opacity-100' : 'translate-y-4 scale-[0.985] opacity-0'
+        }`}
+      >
         <div className="relative flex items-start gap-5 overflow-hidden bg-forest p-6 md:items-center md:p-8">
           <LotusMandala className="-right-40 -top-40 !opacity-[0.08]" />
           <img
@@ -74,8 +93,9 @@ function CategoryModal({ category, onClose }: { category: ServiceCategory; onClo
             <p className="font-body mt-1 text-ivory/75">{pick(category.desc, lang)}</p>
           </div>
           <button
-            onClick={onClose}
+            onClick={close}
             aria-label={t.services.close}
+            autoFocus
             className="rounded-full border border-antiquegold/50 p-2.5 text-ivory transition-all hover:rotate-90 hover:bg-antiquegold hover:text-charcoal"
           >
             <X className="h-5 w-5" />
@@ -89,7 +109,14 @@ function CategoryModal({ category, onClose }: { category: ServiceCategory; onClo
             </p>
           ) : (
             category.groups.map((g, gi) => (
-              <div key={gi} className="first:mt-0">
+              <div
+                key={gi}
+                className={`first:mt-0 ${
+                  category.id === 'religious' && gi === 0
+                    ? 'rounded-2xl border border-antiquegold/45 bg-antiquegold/10 p-5'
+                    : ''
+                }`}
+              >
                 {g.title && (
                   <h4 className="font-display mt-6 text-xl font-semibold text-burgundy first:mt-0">
                     {pick(g.title, lang)}
@@ -97,7 +124,7 @@ function CategoryModal({ category, onClose }: { category: ServiceCategory; onClo
                 )}
                 <ul className="mt-3 grid gap-x-6 gap-y-2.5 sm:grid-cols-2">
                   {g.items.map((item, i) => (
-                    <ServiceRow key={i} item={item} index={i} open />
+                    <ServiceRow key={i} item={item} index={i} open={visible} />
                   ))}
                 </ul>
               </div>
@@ -106,6 +133,14 @@ function CategoryModal({ category, onClose }: { category: ServiceCategory; onClo
         </div>
 
         <div className="flex flex-wrap items-center gap-3 border-t border-antiquegold/30 bg-white px-6 py-4 md:px-8">
+          <button
+            type="button"
+            onClick={() => setLang(lang === 'en' ? 'hi' : 'en')}
+            className="inline-flex items-center gap-2 rounded-full border border-antiquegold/50 px-4 py-2 text-sm font-semibold text-forest transition-colors hover:bg-antiquegold/10"
+          >
+            <Languages className="h-4 w-4 text-antiquegold" />
+            {lang === 'en' ? t.languageSwitch.toHindi : t.languageSwitch.toEnglish}
+          </button>
           <a
             href={site.whatsapp.link}
             target="_blank"
@@ -180,6 +215,7 @@ export function Services() {
   const { t } = useLang();
   const [openId, setOpenId] = useState<string | null>(null);
   const open = categories.find((c) => c.id === openId) ?? null;
+  const closeModal = useCallback(() => setOpenId(null), []);
 
   return (
     <section id="services" className="ivory-section relative overflow-hidden py-24">
@@ -210,7 +246,7 @@ export function Services() {
         <Mandala className="mt-16" />
       </div>
 
-      {open && <CategoryModal category={open} onClose={() => setOpenId(null)} />}
+      {open && <CategoryModal category={open} onClose={closeModal} />}
     </section>
   );
 }
