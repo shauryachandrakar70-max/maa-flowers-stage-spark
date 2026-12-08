@@ -26,6 +26,21 @@ export interface Strings {
     videos: string;
     playHint: string;
   };
+  journey: {
+    eyebrow: string;
+    heading: string;
+    description: string;
+    established: string;
+    projects: string;
+    supporting: string;
+  };
+  instagram: {
+    eyebrow: string;
+    heading: string;
+    description: string;
+    follow: string;
+    photoAlt: string;
+  };
   contact: {
     eyebrow: string;
     heading: string;
@@ -74,6 +89,24 @@ export const strings: Record<Lang, Strings> = {
       photos: 'Photos',
       videos: 'Videos',
       playHint: 'Tap to play',
+    },
+    journey: {
+      eyebrow: 'Our Journey',
+      heading: 'Creating Beautiful Celebrations Since 2021.',
+      description:
+        'From intimate celebrations to grand wedding setups, we bring creativity, thoughtful details and dedication to every occasion. Since 2021, MAA Flowers and Stage SFX has been helping make special moments more beautiful and memorable.',
+      established: 'Established',
+      projects: 'Successful Projects Delivered',
+      supporting:
+        'Every project reflects our commitment to thoughtful decoration, creative execution and memorable celebrations.',
+    },
+    instagram: {
+      eyebrow: 'Instagram',
+      heading: 'Follow Our Creative Journey',
+      description:
+        'Get a closer look at the celebrations we create. Explore our latest wedding decorations, beautiful pandals, event setups and behind-the-scenes moments on Instagram.',
+      follow: 'Follow Us on Instagram',
+      photoAlt: 'Wedding and event decoration from our portfolio',
     },
     contact: {
       eyebrow: 'Get In Touch',
@@ -124,6 +157,24 @@ export const strings: Record<Lang, Strings> = {
       photos: 'तस्वीरें',
       videos: 'वीडियो',
       playHint: 'चलाने के लिए दबाएँ',
+    },
+    journey: {
+      eyebrow: 'हमारा सफर',
+      heading: '2021 से खूबसूरत जश्न और यादें सजा रहे हैं।',
+      description:
+        'छोटे पारिवारिक समारोहों से लेकर भव्य शादियों तक, हम हर अवसर को खूबसूरत और यादगार बनाने के लिए रचनात्मकता, बारीकियों और समर्पण के साथ काम करते हैं।',
+      established: 'स्थापना',
+      projects: 'सफलतापूर्वक पूरे किए गए प्रोजेक्ट',
+      supporting:
+        'हर प्रोजेक्ट में बारीकी से की गई सजावट, रचनात्मक प्रस्तुति और यादगार जश्न के प्रति हमारी प्रतिबद्धता झलकती है।',
+    },
+    instagram: {
+      eyebrow: 'Instagram',
+      heading: 'हमारी रचनात्मक दुनिया से जुड़ें',
+      description:
+        'हमारे द्वारा की गई खूबसूरत शादियों, पंडालों, इवेंट डेकोरेशन और पर्दे के पीछे की झलकियां देखने के लिए Instagram पर हमें फॉलो करें।',
+      follow: 'Instagram पर हमें फॉलो करें',
+      photoAlt: 'हमारे पोर्टफोलियो से शादी और इवेंट की सजावट',
     },
     contact: {
       eyebrow: 'हमसे जुड़ें',

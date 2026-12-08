@@ -6,7 +6,9 @@ import { CallButtons, WhatsAppButton } from '@/components/ContactButtons';
 import { Reveal, ArchFrame, Mandala } from '@/components/Decor';
 import { AmbientLayer, FloatingPetals, FloralSprig } from '@/components/Animations';
 import { Services } from '@/components/Services';
+import { Journey } from '@/components/Journey';
 import { Work } from '@/components/Work';
+import { InstagramFollow } from '@/components/InstagramFollow';
 
 function LanguageToggle({ compact = false, className = '' }: { compact?: boolean; className?: string }) {
   const { lang, t, setLang } = useLang();
@@ -412,7 +414,9 @@ export function HomePage() {
       <Hero />
       <Services />
       <Mandala className="my-4" />
+      <Journey />
       <Work />
+      <InstagramFollow />
       <Contact />
       <Footer />
     </div>

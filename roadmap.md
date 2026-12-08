@@ -22,3 +22,9 @@
 - [x] Replace the discontinued gifting category with bilingual Stage SFX details.
 - [x] Add stage-fireworks imagery without changing the card design.
 - [x] Verify category tests and desktop/mobile detail views.
+
+## Credibility and Instagram
+
+- [x] Add the bilingual journey section before Our Work with only the verified 2021 and 500+ figures.
+- [x] Add the bilingual Instagram section after Our Work using the official external profile link and existing portfolio photos.
+- [x] Test the business figures and Instagram link, then verify both sections in English/Hindi on desktop and mobile.

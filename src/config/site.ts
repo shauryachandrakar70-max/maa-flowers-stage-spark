@@ -17,6 +17,10 @@ export const site = {
     link: waLink('917000131325'),
     secondaryLink: waLink('918839413609'),
   },
+  instagram: {
+    username: '@maa_flowers_stage_sfx_firework',
+    url: 'https://www.instagram.com/maa_flowers_stage_sfx_firework/',
+  },
 };
 
 export const WHATSAPP_LINK = site.whatsapp.link;
