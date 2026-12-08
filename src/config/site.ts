@@ -10,7 +10,7 @@ export const site = {
   whatsapp: {
     number: '+91 7000131325',
     link:
-      'https://wa.me/917000131325?text=' +
+      'https://api.whatsapp.com/send?phone=917000131325&text=' +
       encodeURIComponent(
         'Hello MAA Flowers and Stage SFX, I am interested in your decoration services. I would like to discuss my event requirements and get a customised quotation.'
       ),

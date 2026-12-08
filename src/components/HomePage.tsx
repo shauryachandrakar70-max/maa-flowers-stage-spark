@@ -4,19 +4,20 @@ import { site } from '@/config/site';
 import { useLang } from '@/i18n/LanguageContext';
 import { CallButtons, WhatsAppButton } from '@/components/ContactButtons';
 import { Reveal, ArchFrame, Mandala } from '@/components/Decor';
-import { FloatingPetals, LotusMandala } from '@/components/Animations';
+import { FloatingPetals, FloralSprig } from '@/components/Animations';
 import { Services } from '@/components/Services';
 import { Work } from '@/components/Work';
 
-function LanguageToggle({ compact = false }: { compact?: boolean }) {
+function LanguageToggle({ compact = false, className = '' }: { compact?: boolean; className?: string }) {
   const { lang, t, setLang } = useLang();
   const label = lang === 'en' ? t.languageSwitch.toHindi : t.languageSwitch.toEnglish;
   return (
     <button
+      type="button"
       onClick={() => setLang(lang === 'en' ? 'hi' : 'en')}
       className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold transition-all duration-300 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-antiquegold/60 ${
         compact ? 'border-white/30 text-white hover:bg-white/10' : 'border-antiquegold/50 text-forest hover:bg-antiquegold/10'
-      }`}
+      } ${className}`}
       aria-label={label}
     >
       <Languages className="h-4 w-4 text-antiquegold" />
@@ -248,8 +249,9 @@ function Hero() {
                 <span className="block text-antiquegold">MAA Flowers</span>
                 <span className="mt-3 block text-[0.53em] tracking-[-0.02em]">and Stage SFX</span>
               </h1>
-              <p className="animate-fade-up delay-150 mt-6 font-body text-sm font-semibold uppercase tracking-[0.3em] text-antiquegold md:text-lg">
-                {t.hero.location}
+              <p className="hero-location animate-fade-up delay-150 mt-7 inline-flex items-center gap-2 rounded-full border border-antiquegold/45 bg-charcoal/60 px-4 py-2 font-body text-xs font-semibold uppercase tracking-[0.2em] text-ivory sm:text-sm md:text-base">
+                <MapPin className="h-4 w-4 shrink-0 text-antiquegold" />
+                <span>{t.hero.location}</span>
               </p>
               <p className="animate-fade-up delay-300 mx-auto mt-7 max-w-2xl font-display text-2xl italic leading-snug text-ivory md:text-3xl">
                 {t.hero.tagline}
@@ -271,6 +273,8 @@ function Contact() {
   return (
     <section id="contact" className="ivory-section relative overflow-hidden py-24">
       <div className="pattern-overlay absolute inset-0" />
+      <FloralSprig className="-left-16 top-16 opacity-30 md:-left-4" />
+      <FloralSprig mirror delay={-2.5} className="-right-16 bottom-16 opacity-30 md:-right-4" />
       <div className="relative mx-auto max-w-4xl px-5">
         <div className="rounded-3xl border border-antiquegold/30 bg-white/95 p-8 shadow-2xl md:p-14">
           <div className="text-center">
@@ -286,12 +290,13 @@ function Contact() {
           </div>
 
           <div className="mt-12 grid gap-6 md:grid-cols-2">
-            <div className="rounded-2xl bg-ivory p-7 text-center ring-1 ring-antiquegold/30">
-              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-burgundy text-white shadow-lg">
+            <div className="relative overflow-hidden rounded-2xl bg-ivory p-7 text-center ring-1 ring-antiquegold/30">
+              <FloralSprig className="-bottom-24 -right-16 opacity-20" />
+              <div className="relative mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-burgundy text-white shadow-lg">
                 <Phone className="h-6 w-6" />
               </div>
-              <h3 className="font-display mt-4 text-2xl font-bold text-forest">{t.footer.callUs}</h3>
-              <div className="mt-4 flex flex-col gap-2.5">
+              <h3 className="font-display relative mt-4 text-2xl font-bold text-forest">{t.footer.callUs}</h3>
+              <div className="relative mt-4 flex flex-col gap-2.5">
                 {site.phones.map((p) => (
                   <a
                     key={p.tel}
@@ -304,13 +309,14 @@ function Contact() {
               </div>
             </div>
 
-            <div className="rounded-2xl bg-ivory p-7 text-center ring-1 ring-antiquegold/30">
-              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg">
+            <div className="relative overflow-hidden rounded-2xl bg-ivory p-7 text-center ring-1 ring-antiquegold/30">
+              <FloralSprig mirror delay={-1.5} className="-bottom-24 -left-16 opacity-20" />
+              <div className="relative mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg">
                 <MessageCircle className="h-6 w-6" />
               </div>
-              <h3 className="font-display mt-4 text-2xl font-bold text-forest">{t.footer.messageUs}</h3>
-              <p className="font-body mt-2 text-charcoal/70">{t.contact.waSub}</p>
-              <WhatsAppButton className="mt-4 w-full" />
+              <h3 className="font-display relative mt-4 text-2xl font-bold text-forest">{t.footer.messageUs}</h3>
+              <p className="font-body relative mt-2 text-charcoal/70">{t.contact.waSub}</p>
+              <WhatsAppButton className="relative mt-4 w-full" />
             </div>
           </div>
 
@@ -399,6 +405,9 @@ export function HomePage() {
   return (
     <div className="min-h-screen bg-ivory">
       <Nav />
+      <div id="mobile-language-switch" className="fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] right-4 z-40 md:hidden">
+        <LanguageToggle className="bg-ivory/95 shadow-lg backdrop-blur" />
+      </div>
       <Hero />
       <Services />
       <Mandala className="my-4" />

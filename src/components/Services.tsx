@@ -4,7 +4,7 @@ import { categories, pick, type ServiceCategory } from '@/data/services';
 import { site } from '@/config/site';
 import { useLang } from '@/i18n/LanguageContext';
 import { Reveal, ToranDivider, Mandala } from '@/components/Decor';
-import { LotusMandala } from '@/components/Animations';
+import { FloralSprig, LotusMandala } from '@/components/Animations';
 
 function ServiceRow({
   item,
@@ -221,6 +221,8 @@ export function Services() {
     <section id="services" className="ivory-section relative overflow-hidden py-24">
       <LotusMandala className="-left-72 top-24" />
       <LotusMandala className="-right-72 bottom-0" />
+      <FloralSprig className="-left-14 top-24 opacity-30 sm:-left-4 md:left-6" />
+      <FloralSprig mirror delay={-2.5} className="-right-14 bottom-28 opacity-30 sm:-right-4 md:right-6" />
       <div className="relative mx-auto max-w-7xl px-5">
         <ToranDivider />
         <Reveal className="mt-6 text-center">

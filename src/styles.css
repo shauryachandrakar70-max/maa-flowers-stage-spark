@@ -194,6 +194,10 @@ html[lang='hi'] .font-display, html[lang='hi'] .font-body { font-family: 'Noto S
     0 10px 32px rgba(20, 24, 20, 0.55);
 }
 
+.hero-location {
+  text-shadow: 0 1px 8px rgba(20, 24, 20, 0.8);
+}
+
 .pattern-overlay {
   background-image: radial-gradient(circle at 1px 1px, rgba(182, 154, 104, 0.22) 1px, transparent 0);
   background-size: 24px 24px;
@@ -273,6 +277,38 @@ html[lang='hi'] .font-display, html[lang='hi'] .font-body { font-family: 'Noto S
   to {
     transform: rotate(360deg);
   }
+}
+
+@keyframes floral-sway {
+  0%, 100% {
+    transform: translate3d(0, 5px, 0) rotate(-1.5deg);
+  }
+  50% {
+    transform: translate3d(0, -9px, 0) rotate(1.5deg);
+  }
+}
+
+@keyframes floral-glow {
+  0%, 100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.floral-sway {
+  transform-origin: 50% 100%;
+  animation: floral-sway 5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.floral-bloom {
+  animation: floral-glow 3s ease-in-out infinite;
+}
+
+.floral-bloom-late {
+  animation-delay: -1.5s;
 }
 
 @keyframes petal-fall {

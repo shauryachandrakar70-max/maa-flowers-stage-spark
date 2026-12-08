@@ -1,8 +1,18 @@
 # Refinement checklist
 
+## Previous refinement
+
 - [x] Fix mobile-menu scroll restoration and section navigation.
 - [x] Centre and emphasise the hero business name; remove the long subtitle and quiet the decorations.
 - [x] Keep exactly six service categories and replace category 06 with Floral Arrangements & Gifting.
 - [x] Preserve complete English/Hindi switching, including service details and exact switch labels.
 - [x] Add smooth service-detail exit motion and prominent pandal grouping.
 - [x] Verify catalogue tests, desktop/mobile interactions, scroll position and visual layout.
+
+## Floral motion and contact refinement
+
+- [x] Add visible but minimal continuous floral artwork to Services and Contact, including Call Us and Message Us cards.
+- [x] Add a floating mobile language switch that remains available while scrolling.
+- [x] Improve hero location spacing, contrast and separation from the arch.
+- [x] Replace the WhatsApp redirect with the direct web link while preserving the prefilled enquiry.
+- [x] Verify animation, floating language switching, mobile layout and the actual WhatsApp destination.

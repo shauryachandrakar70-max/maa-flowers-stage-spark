@@ -66,7 +66,7 @@ export function LotusMandala({ className = '' }: { className?: string }) {
   return (
     <div
       aria-hidden="true"
-      className={`pointer-events-none absolute h-[560px] w-[560px] opacity-[0.13] ${className}`}
+      className={`pointer-events-none absolute h-[560px] w-[560px] opacity-[0.18] ${className}`}
       style={{
         animation: `spin-cw ${fast ? 24 : 60}s linear infinite`,
       }}
@@ -130,6 +130,66 @@ export function FloatingPetals() {
       {petals.map((p, i) => (
         <Petal key={i} p={p} />
       ))}
+    </div>
+  );
+}
+
+export function FloralSprig({
+  className = '',
+  mirror = false,
+  delay = 0,
+}: {
+  className?: string;
+  mirror?: boolean;
+  delay?: number;
+}) {
+  return (
+    <div
+      aria-hidden="true"
+      className={`pointer-events-none absolute h-72 w-52 text-antiquegold ${
+        mirror ? '-scale-x-100' : ''
+      } ${className}`}
+    >
+      <svg
+        viewBox="0 0 220 320"
+        fill="none"
+        className="floral-sway h-full w-full"
+        style={{ animationDelay: `${delay}s` }}
+      >
+        <g stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
+          <path
+            d="M110 318 C104 263 123 221 111 177 C101 139 109 102 110 68"
+            strokeWidth="1.5"
+          />
+          <path d="M111 238 C84 221 68 197 57 169" strokeWidth="1.1" />
+          <path d="M113 208 C143 188 158 163 166 133" strokeWidth="1.1" />
+          <path d="M109 154 C84 137 72 116 67 91" strokeWidth="1" />
+          <path d="M93 224 C72 225 59 214 50 195 C72 192 87 201 93 224 Z" strokeWidth="1" />
+          <path d="M133 194 C153 193 169 181 176 162 C154 160 140 171 133 194 Z" strokeWidth="1" />
+          <path d="M93 143 C75 141 62 130 55 113 C74 111 88 121 93 143 Z" strokeWidth="1" />
+          <path d="M118 264 C139 260 153 248 159 229 C138 229 124 241 118 264 Z" strokeWidth="1" />
+
+          <g className="floral-bloom" strokeWidth="1.2">
+            <path d="M110 74 C91 62 88 40 110 17 C132 40 129 62 110 74 Z" />
+            <path d="M110 74 C86 75 70 58 72 35 C94 40 106 53 110 74 Z" />
+            <path d="M110 74 C134 75 150 58 148 35 C126 40 114 53 110 74 Z" />
+            <path d="M110 73 C101 57 101 42 110 28 C119 42 119 57 110 73 Z" />
+            <path d="M82 78 Q110 66 138 78" />
+          </g>
+
+          <g className="floral-bloom floral-bloom-late" strokeWidth="1">
+            <circle cx="55" cy="164" r="13" />
+            <circle cx="55" cy="164" r="7" strokeDasharray="2 3" />
+            <path d="M55 146 V182 M37 164 H73 M42 151 L68 177 M68 151 L42 177" />
+          </g>
+
+          <g className="floral-bloom" strokeWidth="1">
+            <circle cx="168" cy="128" r="12" />
+            <circle cx="168" cy="128" r="6" strokeDasharray="2 3" />
+            <path d="M168 111 V145 M151 128 H185 M156 116 L180 140 M180 116 L156 140" />
+          </g>
+        </g>
+      </svg>
     </div>
   );
 }
