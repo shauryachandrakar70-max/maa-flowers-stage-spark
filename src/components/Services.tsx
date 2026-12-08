@@ -183,7 +183,7 @@ function CategoryCard({
           src={category.image}
           alt={pick(category.title, lang)}
           loading="lazy"
-          className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+          className={`h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110 ${category.id === 'stage-sfx' ? 'object-right' : ''}`}
         />
         <div className="absolute inset-0 bg-gradient-to-t from-charcoal/90 via-charcoal/30 to-transparent" />
         <span

@@ -16,3 +16,9 @@
 - [x] Improve hero location spacing, contrast and separation from the arch.
 - [x] Replace the WhatsApp redirect with the direct web link while preserving the prefilled enquiry.
 - [x] Verify animation, floating language switching, mobile layout and the actual WhatsApp destination.
+
+## Stage SFX replacement
+
+- [x] Replace the discontinued gifting category with bilingual Stage SFX details.
+- [x] Add stage-fireworks imagery without changing the card design.
+- [x] Verify category tests and desktop/mobile detail views.

@@ -10,7 +10,7 @@ describe("service catalogue", () => {
       "birthday",
       "corporate",
       "room",
-      "floral-gifting",
+      "stage-sfx",
     ]);
     expect(categories[0]?.featured).toBe(true);
     expect(categories.filter((category) => category.featured)).toHaveLength(1);
@@ -30,6 +30,15 @@ describe("service catalogue", () => {
       "Wedding Varmala Stage",
       "Reception Stage Decoration",
       "Haldi and Mehendi Decoration",
+    ]);
+  });
+
+  it("replaces the unoffered gifting category with stage special effects", () => {
+    expect(categories.some((category) => category.id === "floral-gifting")).toBe(false);
+    const sfx = categories.find((category) => category.id === "stage-sfx");
+    expect(sfx?.index).toBe("06");
+    expect(sfx?.groups.flatMap((group) => group.items.map((item) => item.en))).toEqual([
+      "Stage Fireworks",
     ]);
   });
 

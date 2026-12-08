@@ -1,4 +1,5 @@
 import type { Lang } from '@/i18n/content';
+import stageFireworks from '@/assets/stage-fireworks.jpg.asset.json';
 
 export interface BilingualText {
   en: string;
@@ -169,26 +170,18 @@ export const categories: ServiceCategory[] = [
     ],
   },
   {
-    id: 'floral-gifting',
+    id: 'stage-sfx',
     index: '06',
-    image:
-      'https://images.pexels.com/photos/931177/pexels-photo-931177.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
-    title: b('Floral Arrangements & Gifting', 'फूलों की सजावट एवं उपहार'),
+    image: stageFireworks.url,
+    title: b('Stage SFX', 'स्टेज एसएफएक्स'),
     desc: b(
-      'Fresh bouquets, elegant floral arrangements and thoughtful custom gifts.',
-      'ताज़े फूलों के गुलदस्ते, सुंदर पुष्प सज्जा और खास कस्टम उपहार।'
+      'Stage fireworks and special effects for unforgettable event moments.',
+      'आपके कार्यक्रम के खास पलों के लिए स्टेज आतिशबाज़ी और स्पेशल इफेक्ट्स।'
     ),
     groups: [
       {
         items: [
-          b('Fresh Flower Bouquets', 'ताज़े फूलों के गुलदस्ते'),
-          b('Premium Flower Bouquets', 'प्रीमियम फूलों के गुलदस्ते'),
-          b('Rose Bouquets', 'गुलाब के गुलदस्ते'),
-          b('Flower Baskets', 'फूलों की टोकरियाँ'),
-          b('Flower Boxes', 'फूलों के बॉक्स'),
-          b('Table Floral Arrangements', 'मेज़ की पुष्प सज्जा'),
-          b('Car Flower Decoration', 'कार की फूल सजावट'),
-          b('Custom Floral Gifts', 'कस्टम पुष्प उपहार'),
+          b('Stage Fireworks', 'स्टेज आतिशबाज़ी'),
         ],
       },
     ],
