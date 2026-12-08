@@ -4,7 +4,7 @@ import { site } from '@/config/site';
 import { useLang } from '@/i18n/LanguageContext';
 import { CallButtons, WhatsAppButton } from '@/components/ContactButtons';
 import { Reveal, ArchFrame, Mandala } from '@/components/Decor';
-import { FloatingPetals, FloralSprig } from '@/components/Animations';
+import { AmbientLayer, FloatingPetals, FloralSprig } from '@/components/Animations';
 import { Services } from '@/components/Services';
 import { Work } from '@/components/Work';
 
@@ -240,6 +240,7 @@ function Hero() {
       className="hero-backdrop relative isolate flex min-h-[100svh] items-center overflow-hidden"
     >
       <div className="absolute inset-0 -z-10 bg-gradient-to-b from-charcoal/85 via-charcoal/55 to-charcoal/90" />
+      <AmbientLayer tone="forest" petals={6} particles={12} />
       <div className="relative mx-auto flex min-h-[100svh] w-full max-w-6xl items-center justify-center px-5 py-28">
         <ArchFrame>
           <div className="relative flex min-h-[34rem] items-center justify-center px-3 py-16 text-center sm:px-10 md:min-h-[40rem] md:px-16 md:py-20">
@@ -271,12 +272,12 @@ function Hero() {
 function Contact() {
   const { t, lang } = useLang();
   return (
-    <section id="contact" className="ivory-section relative overflow-hidden py-24">
-      <div className="pattern-overlay absolute inset-0" />
-      <FloralSprig className="-left-16 top-16 opacity-30 md:-left-4" />
-      <FloralSprig mirror delay={-2.5} className="-right-16 bottom-16 opacity-30 md:-right-4" />
+    <section id="contact" className="cream-section relative overflow-hidden py-24">
+      <AmbientLayer tone="cream" />
+      <FloralSprig className="-left-16 top-16 opacity-60 md:-left-4" />
+      <FloralSprig mirror delay={-2.5} className="-right-16 bottom-16 opacity-60 md:-right-4" />
       <div className="relative mx-auto max-w-4xl px-5">
-        <div className="rounded-3xl border border-antiquegold/30 bg-white/95 p-8 shadow-2xl md:p-14">
+        <div className="rounded-3xl border border-antiquegold/30 bg-white p-8 shadow-[0_30px_80px_-30px_rgba(36,61,50,0.45)] ring-1 ring-antiquegold/20 md:p-14">
           <div className="text-center">
             <p className="font-body text-base font-bold uppercase tracking-[0.3em] text-burgundy">
               {t.contact.eyebrow}

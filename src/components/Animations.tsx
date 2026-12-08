@@ -10,8 +10,8 @@ function LotusMandalaSvg() {
     <svg viewBox="0 0 400 400" className="h-full w-full" fill="none" aria-hidden="true">
       <defs>
         <linearGradient id="mandalaGold" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#D4AF37" />
-          <stop offset="100%" stopColor="#F3E5AB" />
+          <stop offset="0%" stopColor="#A9874A" />
+          <stop offset="100%" stopColor="#C5A66D" />
         </linearGradient>
       </defs>
       <g stroke="url(#mandalaGold)" strokeWidth="0.7">
@@ -94,11 +94,11 @@ function buildPetals(): PetalSpec[] {
     left: (i * 7.3 + (i % 5) * 4.2) % 96,
     size: 12 + ((i * 5) % 12),
     delay: -((i * 6.7) % 26),
-    duration: 14 + ((i * 3.7) % 12),
+    duration: 8 + ((i * 2.3) % 5),
     drift: 30 + ((i * 17) % 60),
     color: PETAL_COLORS[i % PETAL_COLORS.length] ?? "#B69A68",
     blur: i % 4 === 0 ? 1.6 : 0,
-    opacity: 0.22 + ((i % 3) * 0.08),
+    opacity: 0.5 + ((i % 3) * 0.12),
   }));
 }
 
@@ -126,7 +126,7 @@ function Petal({ p }: { p: PetalSpec }) {
 export function FloatingPetals() {
   const [petals] = useState(buildPetals);
   return (
-    <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+    <div aria-hidden="true" className="petal-stage pointer-events-none absolute inset-0 overflow-hidden">
       {petals.map((p, i) => (
         <Petal key={i} p={p} />
       ))}
@@ -195,3 +195,85 @@ export function FloralSprig({
 }
 
 export { GOLD, LIGHT };
+
+type Tone = 'ivory' | 'cream' | 'forest';
+
+const TONE_PETALS: Record<Tone, string[]> = {
+  ivory: ['#8E1F2F', '#B3541E', '#C77B3A', '#632F3B'],
+  cream: ['#8E1F2F', '#C77B3A', '#B3541E', '#632F3B'],
+  forest: ['#C5A66D', '#F3E5AB', '#C77B3A', '#F8F5EF'],
+};
+
+/**
+ * Layered, continuously moving background: corner botanicals, drifting petals and
+ * shimmering gold particles. Always behind content and never clickable.
+ */
+export function AmbientLayer({ tone = 'ivory', petals = 7, particles = 10 }: { tone?: Tone; petals?: number; particles?: number }) {
+  const colors = TONE_PETALS[tone];
+  const gold = tone === 'forest' ? '#E5CF94' : '#B08D4F';
+  return (
+    <div aria-hidden="true" className={`ambient-layer petal-stage ambient-${tone} pointer-events-none absolute inset-0 z-0 overflow-hidden`}>
+      <div className="ambient-corner ambient-corner-tl" style={{ color: gold }}><CornerOrnament /></div>
+      <div className="ambient-corner ambient-corner-br" style={{ color: gold }}><CornerOrnament /></div>
+      {Array.from({ length: petals }, (_, i) => {
+        const c = colors[i % colors.length] ?? '#8E1F2F';
+        const size = 12 + ((i * 7) % 10);
+        return (
+          <span
+            key={`p${i}`}
+            className={`petal ambient-petal ${i >= 4 ? 'ambient-desktop-only' : ''}`}
+            style={{
+              left: `${(i * 13.7 + 5) % 94}%`,
+              width: size,
+              height: size * 0.62,
+              background: `radial-gradient(ellipse at 30% 30%, ${c}, ${c}cc)`,
+              borderRadius: '80% 0 80% 0',
+              opacity: 0.55 + (i % 3) * 0.1,
+              animationDuration: `${7 + ((i * 2.3) % 6)}s`,
+              animationDelay: `${-((i * 3.1) % 10)}s`,
+              ['--drift' as string]: `${30 + ((i * 19) % 50)}px`,
+              ['--spin' as string]: `${i % 2 ? -240 : 220}deg`,
+            }}
+          />
+        );
+      })}
+      {Array.from({ length: particles }, (_, i) => (
+        <span
+          key={`g${i}`}
+          className={`gold-particle ${i >= 6 ? 'ambient-desktop-only' : ''}`}
+          style={{
+            left: `${(i * 9.3 + 3) % 97}%`,
+            top: `${(i * 23.7 + 8) % 92}%`,
+            width: 3 + (i % 3) * 2,
+            height: 3 + (i % 3) * 2,
+            background: gold,
+            animationDuration: `${3 + (i % 5)}s, ${4 + (i % 4) * 0.7}s`,
+            animationDelay: `${-(i * 0.9)}s, ${-(i * 0.6)}s`,
+          }}
+        />
+      ))}
+    </div>
+  );
+}
+
+function CornerOrnament() {
+  return (
+    <svg viewBox="0 0 200 200" fill="none" className="h-full w-full" stroke="currentColor" strokeLinecap="round">
+      <path d="M4 196 C10 120 60 60 196 4" strokeWidth="1.4" />
+      <path d="M4 150 C30 110 70 80 150 4" strokeWidth="0.9" strokeDasharray="2 5" />
+      {[0.2, 0.42, 0.64].map((t, i) => {
+        const x = 4 + t * 150;
+        const y = 196 - t * 165;
+        return (
+          <g key={i} transform={`translate(${x} ${y}) rotate(${-40 + i * 8})`} className="floral-bloom" style={{ animationDelay: `${-i}s` }}>
+            <path d="M0 0 C-10 -8 -10 -22 0 -34 C10 -22 10 -8 0 0 Z" strokeWidth="1.1" />
+            <path d="M0 0 C-16 -2 -26 -12 -26 -26 C-12 -22 -4 -12 0 0 Z" strokeWidth="0.9" />
+            <path d="M0 0 C16 -2 26 -12 26 -26 C12 -22 4 -12 0 0 Z" strokeWidth="0.9" />
+          </g>
+        );
+      })}
+      <circle cx="170" cy="30" r="10" strokeWidth="1" />
+      <circle cx="170" cy="30" r="4" strokeWidth="0.8" />
+    </svg>
+  );
+}

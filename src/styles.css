@@ -313,21 +313,21 @@ html[lang='hi'] .font-display, html[lang='hi'] .font-body { font-family: 'Noto S
 
 @keyframes petal-fall {
   0% {
-    transform: translate3d(0, -8%, 0) rotate(0deg);
+    transform: translate3d(0, -5cqh, 0) rotate(0deg);
     animation-timing-function: ease-in;
   }
   25% {
-    transform: translate3d(var(--drift), 25%, 0) rotate(calc(var(--spin) * 0.25));
+    transform: translate3d(var(--drift), 25cqh, 0) rotate(calc(var(--spin) * 0.25));
   }
   50% {
-    transform: translate3d(calc(var(--drift) * -0.6), 52%, 0) rotate(calc(var(--spin) * 0.55));
+    transform: translate3d(calc(var(--drift) * -0.6), 52cqh, 0) rotate(calc(var(--spin) * 0.55));
     animation-timing-function: ease-out;
   }
   75% {
-    transform: translate3d(calc(var(--drift) * 0.4), 78%, 0) rotate(calc(var(--spin) * 0.8));
+    transform: translate3d(calc(var(--drift) * 0.4), 78cqh, 0) rotate(calc(var(--spin) * 0.8));
   }
   100% {
-    transform: translate3d(0, 112%, 0) rotate(var(--spin));
+    transform: translate3d(0, 112cqh, 0) rotate(var(--spin));
   }
 }
 
@@ -349,3 +349,56 @@ html[lang='hi'] .font-display, html[lang='hi'] .font-body { font-family: 'Noto S
   animation-timing-function: linear;
   will-change: transform;
 }
+
+/* Ambient background layer — visible but behind content */
+.cream-section {
+  background-color: #f2ede3;
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(176, 141, 79, 0.16) 1px, transparent 0),
+    radial-gradient(ellipse at 85% 10%, rgba(167, 181, 160, 0.22), transparent 45%),
+    radial-gradient(ellipse at 10% 90%, rgba(197, 166, 109, 0.18), transparent 45%);
+  background-size: 26px 26px, auto, auto;
+}
+
+.ambient-corner {
+  position: absolute;
+  width: clamp(130px, 20vw, 260px);
+  height: clamp(130px, 20vw, 260px);
+  opacity: 0.55;
+  animation: floral-sway 11s ease-in-out infinite;
+}
+.ambient-forest .ambient-corner { opacity: 0.4; }
+.ambient-corner-tl { left: -10px; top: -10px; transform-origin: 0 0; rotate: 90deg; }
+.ambient-corner-br { right: -10px; bottom: -10px; transform-origin: 100% 100%; rotate: -90deg; animation-delay: -5s; }
+
+.ambient-petal { box-shadow: 0 2px 4px rgba(60, 20, 20, 0.18); }
+
+@keyframes particle-float {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(8px, -18px, 0); }
+}
+@keyframes particle-shimmer {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 0.9; }
+}
+.gold-particle {
+  position: absolute;
+  border-radius: 9999px;
+  box-shadow: 0 0 8px currentColor;
+  animation-name: particle-float, particle-shimmer;
+  animation-iteration-count: infinite;
+  animation-timing-function: ease-in-out;
+  will-change: transform, opacity;
+}
+
+@media (max-width: 640px) {
+  .ambient-desktop-only { display: none; }
+  .ambient-corner { opacity: 0.4; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient-layer *, .ambient-corner { animation: none !important; }
+  .ambient-petal { display: none; }
+}
+
+.petal-stage { container-type: size; }

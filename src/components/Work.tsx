@@ -4,7 +4,7 @@ import { photos, videos, veedEmbed } from '@/data/media';
 import { pick } from '@/data/services';
 import { useLang } from '@/i18n/LanguageContext';
 import { Reveal, ToranDivider } from '@/components/Decor';
-import { LotusMandala } from '@/components/Animations';
+import { AmbientLayer, LotusMandala } from '@/components/Animations';
 
 export function Work() {
   const { t, lang } = useLang();
@@ -12,7 +12,8 @@ export function Work() {
 
   return (
     <section id="work" className="forest-section relative overflow-hidden py-24">
-      <LotusMandala className="-right-72 top-20 !opacity-[0.08]" />
+      <AmbientLayer tone="forest" petals={0} particles={10} />
+      <LotusMandala className="-right-72 top-20 !opacity-[0.16]" />
       <div className="relative mx-auto max-w-7xl px-5">
         <ToranDivider />
         <Reveal className="mt-6 text-center">
