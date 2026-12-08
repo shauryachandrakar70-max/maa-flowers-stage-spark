@@ -1,14 +1,17 @@
 import { describe, expect, it } from "vitest";
 import { site, WHATSAPP_LINK } from "@/config/site";
 
-describe("WhatsApp contact link", () => {
-  it("opens the direct WhatsApp web destination for the business number with the enquiry intact", () => {
+describe("WhatsApp contact links", () => {
+  it("primary link uses wa.me with the business number and enquiry", () => {
     const url = new URL(WHATSAPP_LINK);
-    expect(url.origin).toBe("https://api.whatsapp.com");
-    expect(url.pathname).toBe("/send");
-    expect(url.searchParams.get("phone")).toBe("917000131325");
-    expect(url.searchParams.get("text")).toContain("MAA Flowers and Stage SFX");
+    expect(url.origin).toBe("https://wa.me");
+    expect(url.pathname).toBe("/917000131325");
     expect(url.searchParams.get("text")).toContain("customised quotation");
-    expect(site.whatsapp.link).toBe(WHATSAPP_LINK);
+  });
+  it("secondary link uses the second number", () => {
+    expect(new URL(site.whatsapp.secondaryLink).pathname).toBe("/918839413609");
+  });
+  it("phones dial the correct numbers", () => {
+    expect(site.phones.map((p) => p.tel)).toEqual(["+917000131325", "+918839413609"]);
   });
 });

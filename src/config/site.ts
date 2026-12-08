@@ -1,3 +1,8 @@
+const WHATSAPP_MESSAGE =
+  'Hello MAA Flowers and Stage SFX, I am interested in your decoration services. I would like to discuss my event requirements and get a customised quotation.';
+
+const waLink = (digits: string) => `https://wa.me/${digits}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`;
+
 export const site = {
   name: 'MAA Flowers and Stage SFX',
   tagline: 'Wedding & Event Decoration',
@@ -9,11 +14,8 @@ export const site = {
   ],
   whatsapp: {
     number: '+91 7000131325',
-    link:
-      'https://api.whatsapp.com/send?phone=917000131325&text=' +
-      encodeURIComponent(
-        'Hello MAA Flowers and Stage SFX, I am interested in your decoration services. I would like to discuss my event requirements and get a customised quotation.'
-      ),
+    link: waLink('917000131325'),
+    secondaryLink: waLink('918839413609'),
   },
 };
 
