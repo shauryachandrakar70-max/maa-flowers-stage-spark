@@ -25,6 +25,24 @@ export interface Strings {
     photos: string;
     videos: string;
     playHint: string;
+    videoFallback: string;
+    filterLabel: string;
+    viewPhoto: string;
+    viewer: string;
+    closeViewer: string;
+    previousPhoto: string;
+    nextPhoto: string;
+    emptyCategory: string;
+    exploreAll: string;
+    categories: {
+      all: string;
+      weddings: string;
+      religious: string;
+      birthdays: string;
+      corporate: string;
+      rooms: string;
+      stageSfx: string;
+    };
   };
   journey: {
     eyebrow: string;
@@ -84,11 +102,29 @@ export const strings: Record<Lang, Strings> = {
     },
     work: {
       eyebrow: 'Our Work',
-      heading: 'A Glimpse Of Our Decorations',
-      sub: 'Real moments styled by our team across weddings, festivals and celebrations.',
+      heading: 'Every Celebration Has a Story.',
+      sub: "Explore a collection of celebrations we've helped bring to life — from beautiful wedding stages and traditional pandals to unforgettable special occasions.",
       photos: 'Photos',
       videos: 'Videos',
       playHint: 'Tap to play',
+      videoFallback: 'Your browser does not support this video.',
+      filterLabel: 'Filter projects by category',
+      viewPhoto: 'View photograph',
+      viewer: 'Project photograph viewer',
+      closeViewer: 'Close photograph viewer',
+      previousPhoto: 'Previous photograph',
+      nextPhoto: 'Next photograph',
+      emptyCategory: 'No photographs in this category yet. Explore All Projects to see more.',
+      exploreAll: 'Explore All Our Work',
+      categories: {
+        all: 'All Projects',
+        weddings: 'Weddings',
+        religious: 'Religious & Festivals',
+        birthdays: 'Birthdays & Parties',
+        corporate: 'Corporate Events',
+        rooms: 'Room Decorations',
+        stageSfx: 'Stage SFX',
+      },
     },
     journey: {
       eyebrow: 'Our Journey',
@@ -102,9 +138,8 @@ export const strings: Record<Lang, Strings> = {
     },
     instagram: {
       eyebrow: 'Instagram',
-      heading: 'Follow Our Creative Journey',
-      description:
-        'Get a closer look at the celebrations we create. Explore our latest wedding decorations, beautiful pandals, event setups and behind-the-scenes moments on Instagram.',
+      heading: 'Love What You See? Follow Our Journey.',
+      description: 'Explore more of our decoration work and latest celebrations on Instagram.',
       follow: 'Follow Us on Instagram',
       photoAlt: 'Wedding and event decoration from our portfolio',
     },
@@ -152,11 +187,29 @@ export const strings: Record<Lang, Strings> = {
     },
     work: {
       eyebrow: 'हमारा काम',
-      heading: 'हमारी सजावट की झलक',
-      sub: 'शादी, त्योहारों और जश्नों में हमारी टीम द्वारा सजाए गए कुछ पल।',
+      heading: 'हर जश्न की अपनी एक कहानी होती है।',
+      sub: 'खूबसूरत शादी के स्टेज और पारंपरिक पंडालों से लेकर यादगार खास अवसरों तक — हमारे सजाए हुए जश्नों का संग्रह देखें।',
       photos: 'तस्वीरें',
       videos: 'वीडियो',
       playHint: 'चलाने के लिए दबाएँ',
+      videoFallback: 'आपका ब्राउज़र इस वीडियो को नहीं चला सकता।',
+      filterLabel: 'श्रेणी के अनुसार प्रोजेक्ट देखें',
+      viewPhoto: 'तस्वीर बड़ी करके देखें',
+      viewer: 'प्रोजेक्ट की तस्वीर देखें',
+      closeViewer: 'तस्वीर बंद करें',
+      previousPhoto: 'पिछली तस्वीर',
+      nextPhoto: 'अगली तस्वीर',
+      emptyCategory: 'इस श्रेणी में अभी कोई तस्वीर नहीं है। और तस्वीरें देखने के लिए सभी प्रोजेक्ट चुनें।',
+      exploreAll: 'हमारा पूरा काम देखें',
+      categories: {
+        all: 'सभी प्रोजेक्ट',
+        weddings: 'शादियाँ',
+        religious: 'धार्मिक एवं त्योहारों की सजावट',
+        birthdays: 'जन्मदिन एवं पार्टियाँ',
+        corporate: 'कॉर्पोरेट इवेंट्स',
+        rooms: 'कमरे की सजावट',
+        stageSfx: 'स्टेज SFX',
+      },
     },
     journey: {
       eyebrow: 'हमारा सफर',
@@ -170,9 +223,8 @@ export const strings: Record<Lang, Strings> = {
     },
     instagram: {
       eyebrow: 'Instagram',
-      heading: 'हमारी रचनात्मक दुनिया से जुड़ें',
-      description:
-        'हमारे द्वारा की गई खूबसूरत शादियों, पंडालों, इवेंट डेकोरेशन और पर्दे के पीछे की झलकियां देखने के लिए Instagram पर हमें फॉलो करें।',
+      heading: 'क्या आपको हमारा काम पसंद आया? हमारे सफर से जुड़ें।',
+      description: 'Instagram पर हमारी सजावट के और काम और नवीनतम जश्न देखें।',
       follow: 'Instagram पर हमें फॉलो करें',
       photoAlt: 'हमारे पोर्टफोलियो से शादी और इवेंट की सजावट',
     },

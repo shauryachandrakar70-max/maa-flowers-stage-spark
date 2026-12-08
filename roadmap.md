@@ -28,3 +28,12 @@
 - [x] Add the bilingual journey section before Our Work with only the verified 2021 and 500+ figures.
 - [x] Add the bilingual Instagram section after Our Work using the official external profile link and existing portfolio photos.
 - [x] Test the business figures and Instagram link, then verify both sections in English/Hindi on desktop and mobile.
+
+## Premium project portfolio
+
+- [x] Inspect and upload the original project photographs with descriptive asset names; omit only an exact duplicate.
+- [x] Build the responsive editorial gallery, accurate category filters and bilingual content.
+- [x] Add the accessible full-screen viewer with keyboard, swipe, counter and scroll/focus restoration.
+- [x] Update the portfolio Instagram invitation without changing the verified external link.
+- [x] Test data, filtering and viewer controls; inspect desktop/mobile English/Hindi layouts and all image loads.
+- [x] Inspect the newly uploaded project video and use it in the existing Videos tab without the placeholder embed.
