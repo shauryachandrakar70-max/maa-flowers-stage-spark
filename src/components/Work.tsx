@@ -53,7 +53,7 @@ export function Work() {
         {tab === 'photos' ? (
           <PortfolioGallery />
         ) : (
-          <div key="videos" className="animate-fade-up mx-auto mt-12 grid max-w-md grid-cols-1 gap-6">
+          <div key="videos" className="animate-fade-up mx-auto mt-12 grid max-w-3xl grid-cols-1 gap-6 sm:grid-cols-2">
             {videos.map((video) => (
               <Reveal key={video.id}>
                 <div className="overflow-hidden rounded-2xl bg-charcoal shadow-xl ring-1 ring-antiquegold/25">

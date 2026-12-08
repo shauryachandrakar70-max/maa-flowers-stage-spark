@@ -7,6 +7,8 @@ import firstBirthdayLotusDecor from '@/assets/portfolio/first-birthday-lotus-dec
 import celebrationEntranceBalloons from '@/assets/portfolio/celebration-entrance-balloons.jpg.asset.json';
 import religiousFlowerPanelSfx from '@/assets/portfolio/religious-flower-panel-sfx.png.asset.json';
 import religiousFestivalEntrance from '@/assets/portfolio/religious-festival-entrance.png.asset.json';
+import stageFoamVideo from '@/assets/portfolio/stage-foam-effects.mp4.asset.json';
+import stageFoamPoster from '@/assets/portfolio/stage-foam-effects-poster.jpg.asset.json';
 import weddingStageRevealVideo from '@/assets/portfolio/wedding-stage-reveal.mp4.asset.json';
 
 export type PortfolioCategory =
@@ -142,5 +144,11 @@ export const videos = [
     src: weddingStageRevealVideo.url,
     poster: weddingStageLotus.url,
     caption: { en: 'Wedding stage reveal', hi: 'वेडिंग स्टेज की प्रस्तुति' },
+  },
+  {
+    id: 'pandal-foam-work',
+    src: stageFoamVideo.url,
+    poster: stageFoamPoster.url,
+    caption: { en: 'Pandal decoration and foam work', hi: 'पंडाल सजावट और फोम वर्क' },
   },
 ];
