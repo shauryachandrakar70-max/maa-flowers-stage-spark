@@ -29,6 +29,17 @@
  * 2. Register it in @theme inline as --color-<name>: var(--<name>)
  */
 
+@theme {
+  --color-ivory: #F8F5EF;
+  --color-forest: #243D32;
+  --color-antiquegold: #B69A68;
+  --color-softsage: #A7B5A0;
+  --color-burgundy: #632F3B;
+  --color-charcoal: #292A26;
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-body: "Cormorant Garamond", "Noto Sans Devanagari", Georgia, serif;
+}
+
 @theme inline {
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -153,4 +164,145 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
   }
+}
+
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+body {
+  background-color: var(--color-ivory);
+  color: var(--color-charcoal);
+  -webkit-font-smoothing: antialiased;
+  font-family: 'Cormorant Garamond', 'Noto Sans Devanagari', Georgia, serif;
+  font-size: 17px;
+}
+html[lang='hi'] body { font-family: 'Noto Sans Devanagari', 'Cormorant Garamond', sans-serif; }
+html[lang='hi'] .font-display, html[lang='hi'] .font-body { font-family: 'Noto Sans Devanagari', Georgia, serif; }
+
+.hero-backdrop {
+  background-image: url('https://images.pexels.com/photos/33469001/pexels-photo-33469001.jpeg?auto=compress&cs=tinysrgb&h=1080&w=1920');
+  background-size: cover;
+  background-position: center;
+}
+
+.pattern-overlay {
+  background-image: radial-gradient(circle at 1px 1px, rgba(182, 154, 104, 0.22) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+.ivory-section {
+  background-color: #f8f5ef;
+  background-image:
+    radial-gradient(circle at 10% 14%, rgba(182, 154, 104, 0.09) 0 1px, transparent 1.5px),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.55), transparent 38%),
+    repeating-linear-gradient(45deg, rgba(182, 154, 104, 0.035) 0 1px, transparent 1px 22px);
+  background-size: 38px 38px, auto, auto;
+}
+
+.forest-section {
+  background-color: #243d32;
+  background-image:
+    radial-gradient(circle at 86% 12%, rgba(182, 154, 104, 0.13) 0 1px, transparent 1.5px),
+    repeating-linear-gradient(45deg, rgba(243, 229, 171, 0.025) 0 1px, transparent 1px 28px);
+  background-size: 44px 44px, auto;
+}
+
+.reveal-shell.reveal-hidden img {
+  clip-path: inset(0 0 100% 0);
+}
+
+.reveal-shell.reveal-visible img {
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 900ms cubic-bezier(0.22, 1, 0.36, 1), transform 700ms ease-out;
+}
+
+.image-reveal img {
+  transition: clip-path 900ms cubic-bezier(0.22, 1, 0.36, 1), transform 700ms ease-out;
+}
+
+.modal-texture {
+  background-color: #f8f5ef;
+  background-image: radial-gradient(circle at 1px 1px, rgba(182, 154, 104, 0.1) 1px, transparent 0);
+  background-size: 28px 28px;
+}
+
+.footer-shell {
+  background-image:
+    radial-gradient(circle at 15% 0%, rgba(182, 154, 104, 0.08), transparent 25%),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.015), transparent 45%);
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.7s ease-out both;
+}
+
+.delay-150 {
+  animation-delay: 150ms;
+}
+.delay-300 {
+  animation-delay: 300ms;
+}
+.delay-450 {
+  animation-delay: 450ms;
+}
+
+@keyframes spin-cw {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes petal-fall {
+  0% {
+    transform: translate3d(0, -8%, 0) rotate(0deg);
+    animation-timing-function: ease-in;
+  }
+  25% {
+    transform: translate3d(var(--drift), 25%, 0) rotate(calc(var(--spin) * 0.25));
+  }
+  50% {
+    transform: translate3d(calc(var(--drift) * -0.6), 52%, 0) rotate(calc(var(--spin) * 0.55));
+    animation-timing-function: ease-out;
+  }
+  75% {
+    transform: translate3d(calc(var(--drift) * 0.4), 78%, 0) rotate(calc(var(--spin) * 0.8));
+  }
+  100% {
+    transform: translate3d(0, 112%, 0) rotate(var(--spin));
+  }
+}
+
+@keyframes arch-shimmer {
+  0% {
+    stroke-dashoffset: 100;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.petal {
+  position: absolute;
+  top: -6%;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+  animation-name: petal-fall;
+  animation-iteration-count: infinite;
+  animation-timing-function: linear;
+  will-change: transform;
 }

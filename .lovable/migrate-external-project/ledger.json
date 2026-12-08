@@ -1,0 +1,5 @@
+[
+ {"capability":"code","source":"Vite React single page","outcome":"migrate","status":"verified","next_action":"none"},
+ {"capability":"schema/records/auth","source":"@supabase/supabase-js listed but never used","outcome":"none needed","status":"accepted","next_action":"none"},
+ {"capability":"videos","source":"placeholder VEED ids in data/media.ts","outcome":"kept as-is","status":"pending","next_action":"user supplies real video links"}
+]

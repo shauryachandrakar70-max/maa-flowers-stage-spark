@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Site imported from Bolt; it is one landing page with hash-anchor sections in src/components/HomePage.tsx. Why: preserves the original single-page experience.
+- Brand colors and fonts are @theme tokens in src/styles.css (ivory, forest, antiquegold, burgundy, charcoal). Why: replaces the old tailwind.config.js.
+- English/Hindi text lives in src/i18n/content.ts via LanguageProvider in __root.tsx. Why: bilingual toggle.

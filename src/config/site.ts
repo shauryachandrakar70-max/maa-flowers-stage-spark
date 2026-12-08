@@ -1,0 +1,20 @@
+export const site = {
+  name: 'MAA Flowers and Stage SFX',
+  tagline: 'Wedding & Event Decoration',
+  address: 'Maratha Para, Near Sai Mandir, Dhamtari, Chhattisgarh, India',
+  addressHi: 'मराठा पारा, साईं मंदिर के पास, धमतरी, छत्तीसगढ़, भारत।',
+  phones: [
+    { display: '+91 70001 31325', tel: '+917000131325' },
+    { display: '+91 88394 13609', tel: '+918839413609' },
+  ],
+  whatsapp: {
+    number: '+91 7000131325',
+    link:
+      'https://wa.me/917000131325?text=' +
+      encodeURIComponent(
+        'Hello MAA Flowers and Stage SFX, I am interested in your decoration services. I would like to discuss my event requirements and get a customised quotation.'
+      ),
+  },
+};
+
+export const WHATSAPP_LINK = site.whatsapp.link;
