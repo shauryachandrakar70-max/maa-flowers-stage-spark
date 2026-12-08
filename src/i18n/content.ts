@@ -85,7 +85,7 @@ export const strings: Record<Lang, Strings> = {
     },
     footer: {
       about:
-        'Premium wedding and event decoration services across Dhamtari and Chhattisgarh.',
+        '\u00a0Wedding and other event decoration services across Dhamtari and Chhattisgarh.',
       callUs: 'Call Us',
       visitUs: 'Visit Us',
       messageUs: 'Message Us',
