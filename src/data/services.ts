@@ -150,15 +150,15 @@ export const categories: ServiceCategory[] = [
       'https://images.pexels.com/photos/33852487/pexels-photo-33852487.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
     title: b('Room Decorations', 'कमरे की सजावट'),
     desc: b(
-      'Intimate room styling with flowers, petals, candles and ceiling décor.',
+      '\u00a0Room styling with flowers, petals, candles and ceiling décor.',
       'फूलों, पंखुड़ियों, मोमबत्तियों और छत की सजावट से कमरे की सुंदर सज्जा।'
     ),
     groups: [
       {
         items: [
-          b('Romantic Bedroom Decoration', 'रोमांटिक बेडरूम की सजावट'),
-          b('Honeymoon Room Decoration', 'हनीमून रूम की सजावट'),
-          b('Anniversary Room Decoration', 'वर्षगांठ रूम की सजावट'),
+          b('\n', 'रोमांटिक बेडरूम की सजावट'),
+          b('\n', 'हनीमून रूम की सजावट'),
+          b('\n', 'वर्षगांठ रूम की सजावट'),
           b('Birthday Room Decoration', 'जन्मदिन रूम की सजावट'),
           b('Hotel Room Decoration', 'होटल रूम की सजावट'),
           b('Rose Petal Decoration', 'गुलाब की पंखुड़ियों की सजावट'),
